@@ -573,3 +573,69 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;col
 .team-id{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--yellow2)}
 .team-name{font:700 17px/1.25 'Space Grotesk',sans-serif;color:#fff;overflow-wrap:break-word}
 @media(max-width:600px){.teams-grid{grid-template-columns:1fr;gap:10px}.team-card{padding:14px 12px 14px 58px}.team-num{width:34px;height:34px;font-size:15px;left:12px}.team-name{font-size:15px}}
+
+/* Equipos: tarjeta enlazada al rol */
+.team-link{position:absolute;inset:0;border-radius:16px;z-index:1}
+.team-link:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* Rol de partidas */
+.rol-timeline{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.rol-timeline li{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.rol-timeline b{font:700 18px/1.1 'Space Grotesk',sans-serif;color:var(--yellow)}
+.rol-timeline span{font-size:12px;color:var(--muted)}
+.rol-timeline .is-break{border-style:dashed}
+.rol-timeline .is-break b{color:var(--white)}
+.rol-picker{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px;border-radius:20px;border:1px solid rgba(255,196,0,.35);background:linear-gradient(120deg,rgba(255,196,0,.1),rgba(22,136,255,.08));margin-bottom:22px}
+.rol-picker label{font-size:11px;font-weight:900;letter-spacing:.25em;text-transform:uppercase;color:var(--yellow)}
+.rol-picker select{flex:1;min-width:240px;font:600 17px 'Space Grotesk',sans-serif;color:var(--white);background:#0a2444;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rol-picker select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.rol-view{display:flex;gap:6px;padding:4px;border-radius:12px;background:rgba(0,0,0,.25)}
+.rol-tab{font:700 14px 'Space Grotesk',sans-serif;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px 14px;cursor:pointer}
+.rol-tab.is-active{background:var(--yellow);color:var(--navy)}
+.rol-tab:focus-visible{outline:3px solid var(--white);outline-offset:1px}
+.rol-empty{color:var(--muted);padding:28px;border:1px dashed var(--line);border-radius:18px;text-align:center;margin:0}
+.rol-team-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.rol-team-num{width:64px;height:64px;flex-shrink:0;border-radius:16px;display:grid;place-items:center;background:var(--yellow);color:var(--navy);font:800 28px/1 'Space Grotesk',sans-serif}
+.rol-team-head h3{margin:0;font:800 clamp(24px,3vw,34px)/1.1 'Space Grotesk',sans-serif}
+.rol-team-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.rol-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rol-card{border-radius:18px;padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-top:5px solid var(--blue);display:flex;flex-direction:column;gap:12px}
+.rol-card.yellow{border-top-color:var(--yellow)}
+.rol-card header{display:flex;justify-content:space-between;align-items:center}
+.rol-card-n{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rol-card-q{font:800 22px/1 'Space Grotesk',sans-serif}
+.rol-card-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rol-card-times div{background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.rol-card-times small,.rol-card-row small{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.rol-card-times b{font:800 26px/1 'Space Grotesk',sans-serif}
+.rol-card-times div:last-child b{color:var(--yellow)}
+.rol-card-alliance{font-size:14px;padding:8px 12px;border-radius:10px;background:rgba(22,136,255,.18)}
+.rol-card.yellow .rol-card-alliance{background:rgba(255,196,0,.16)}
+.rol-card.blue .rol-card-alliance b{color:#69b4ff}
+.rol-card.yellow .rol-card-alliance b{color:var(--yellow)}
+.rol-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rol-chip{display:inline-flex;align-items:center;gap:7px;font:600 14px/1.2 'Space Grotesk',sans-serif;color:var(--white);text-align:left;background:rgba(255,255,255,.06);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px;padding:6px 10px;cursor:pointer;margin:2px 4px 2px 0}
+.rol-chip.yellow{border-left-color:var(--yellow)}
+.rol-chip b{font-size:12px;color:var(--muted)}
+.rol-chip:hover{border-color:rgba(255,196,0,.6)}
+.rol-chip:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.rol-chip.is-me{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.rol-chip.is-me b{color:var(--navy)}
+.rol-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.ally-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:-8px;background:var(--blue)}
+.ally-dot.yellow{background:var(--yellow)}
+.rol-legend-hint{margin-left:auto;font-style:italic}
+.rol-table-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line)}
+.rol-table{width:100%;border-collapse:collapse;min-width:620px}
+.rol-table th{text-align:left;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:12px 14px;background:rgba(0,0,0,.25)}
+.rol-table td{padding:8px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.rol-q{font:800 17px 'Space Grotesk',sans-serif;white-space:nowrap}
+.rol-time{color:var(--yellow);font-weight:700;white-space:nowrap}
+.rol-round td{font-size:11px;font-weight:900;letter-spacing:.25em;text-transform:uppercase;color:var(--yellow);background:rgba(255,196,0,.06);padding:8px 14px}
+.rol-break td{text-align:center;font-weight:700;color:var(--white);background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px);padding:12px}
+.rol-table tr.is-mine td{background:rgba(255,196,0,.09)}
+.rol-rules{margin-top:22px;border:1px solid var(--line);border-radius:18px;padding:4px 18px;background:rgba(255,255,255,.03)}
+.rol-rules summary{cursor:pointer;font:700 16px 'Space Grotesk',sans-serif;padding:12px 0}
+.rol-rules ul{margin:0 0 14px;padding-left:20px;color:var(--muted);line-height:1.6}
+.rol-rules b{color:var(--white)}
+@media(max-width:600px){.rol-view{width:100%}.rol-tab{flex:1}.rol-cards{grid-template-columns:1fr}.rol-legend-hint{margin-left:0}.rol-timeline li{flex:1 1 40%}}
